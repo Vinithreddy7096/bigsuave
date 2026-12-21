@@ -41,7 +41,7 @@
 @media(max-width:900px){.header nav{gap:14px}.header nav,.header .button{font-size:10px}.header .logo{font-size:32px}}
 @media(max-width:700px){
 .header{height:70px}
-.marquee{background-image:url(/Big-Suave-mobile.webp)}
+.marquee{background-image:url(/Big-Suave-mobile.webp?v=19)}
 .signature{bottom:14%}
 .signature h1{font-size:21vw;margin-bottom:28px}
 .cover-links{gap:9px}
@@ -162,22 +162,3 @@ html.panel-mode:has(#main>.marquee),.panel-mode body{overflow:hidden;overscroll-
 .marquee .signature{z-index:3}
 .marquee .film-toggle{z-index:4}
 .backdrop-film::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
-
-/* Align the complete 16:9 picture inside the portrait film above the signature. */
-@media (max-aspect-ratio: 4/5) {
-  .marquee {
-    background: #130706 url(/Big-Suave-mobile.webp) 50% 40% / 100% auto no-repeat;
-  }
-  .marquee .backdrop-film {
-    inset: 40% 0 auto;
-    transform: translateY(-40%);
-    aspect-ratio: 9 / 16;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    object-position: center;
-  }
-  .marquee:after {
-    background: linear-gradient(#110503d9, transparent 25%, transparent 56%, #110503e8 85%, #110503);
-  }
-}

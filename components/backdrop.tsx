@@ -47,14 +47,14 @@ export function Backdrop(){
    if(local)URL.revokeObjectURL(local);
    local='';
    const size=portrait.matches?'mobile':'desktop';
-   path='/suave-hero-v9-'+size+'.mp4';
+   path='/suave-hero-v9-'+size+'.mp4'+(portrait.matches?'?v=19':'');
    video.defaultMuted=true;
    video.muted=true;
    video.playsInline=true;
    video.setAttribute('webkit-playsinline','');
    video.autoplay=desired();
    video.preload=desired()?'auto':'none';
-   video.poster='/Big-Suave-'+size+'.webp';
+   video.poster='/Big-Suave-'+size+'.webp'+(portrait.matches?'?v=19':'');
    if(!video.currentSrc.endsWith(path)||video.error){
     video.src=path;
     video.load();
@@ -92,7 +92,7 @@ export function Backdrop(){
  },[]);
  return <>
   <video ref={ref} className="backdrop-film" aria-hidden="true" autoPlay muted playsInline loop disablePictureInPicture preload="auto" onPlaying={()=>setRunning(true)} onPause={()=>setRunning(false)} onError={()=>setRunning(false)}>
-   <source src="/suave-hero-v9-mobile.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 4/5)"/>
+   <source src="/suave-hero-v9-mobile.mp4?v=19" type="video/mp4" media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 4/5)"/>
    <source src="/suave-hero-v9-desktop.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"/>
   </video>
   <button className="film-toggle" aria-label={running?'Pause background video':'Play background video'} onClick={()=>toggle.current()}>
