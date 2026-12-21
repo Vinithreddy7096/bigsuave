@@ -1,0 +1,310 @@
+.brand-mark {
+  display: inline-block;
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  background: currentColor;
+  mask: center/contain no-repeat;
+  -webkit-mask: center/contain no-repeat;
+  vertical-align: middle;
+}
+.streaming .brand-mark,
+.single-services .brand-mark {
+  margin-right: 5px;
+}
+.streaming a {
+  white-space: nowrap;
+}
+#signup.fanclub {
+  text-align: left;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(105deg, #250705, #661710);
+  padding: clamp(70px, 7.2vw, 126px) 7%;
+  border-block: 1px solid var(--edge);
+}
+#signup:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      #310906 0%,
+      #48100cf5 33%,
+      #3a0a08bb 52%,
+      #22070512 84%
+    ),
+    linear-gradient(0deg, #18030070, transparent 70%),
+    url(/images/session/jacket.webp) right 32%/49% auto no-repeat;
+}
+.connect-copy,
+.end-content {
+  width: min(100%, 1360px);
+  margin: auto;
+}
+#signup h2 {
+  font-size: clamp(72px, 7.7vw, 126px);
+  margin-left: -0.04em;
+}
+#signup p {
+  color: #f4dcc6;
+  font:
+    400 clamp(15px, 1.22vw, 20px)/1.6 Arial,
+    sans-serif;
+  margin: 20px 0 30px;
+}
+.platforms {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.platforms a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 14px 23px;
+  border: 1px solid #ffedce6e;
+  background: #15070447;
+  border-radius: 99px;
+  color: var(--paper);
+  font:
+    600 14px/1.25 Arial,
+    sans-serif;
+  transition:
+    background 0.22s,
+    color 0.22s,
+    transform 0.22s;
+}
+.platforms .brand-mark {
+  width: 22px;
+  height: 22px;
+}
+.platforms .youtube {
+  width: 25px;
+  height: 25px;
+}
+.platforms a:hover,
+.platforms a:focus-visible {
+  background: var(--paper);
+  color: #31100b;
+  transform: translateY(-2px);
+}
+.platforms.compact {
+  gap: 9px;
+  margin-top: 18px;
+}
+.platforms.compact a {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border-color: #ffe8cf40;
+}
+.platforms.compact a:hover,
+.platforms.compact a:focus-visible {
+  background: var(--paper);
+}
+.platforms.compact .brand-mark {
+  width: 19px;
+  height: 19px;
+}
+footer.site-end {
+  padding: 60px 7% 42px;
+  background: #100706;
+  color: var(--paper);
+  border: 0;
+}
+body:has(.player) footer.site-end {
+  padding-bottom: 110px;
+}
+.end-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 6%;
+  align-items: start;
+}
+.end-identity .footer-logo {
+  font-size: clamp(56px, 5vw, 84px);
+  display: inline-block;
+}
+.site-end h2 {
+  color: #e6b988;
+  font:
+    600 11px/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 7px 0 20px;
+}
+.end-links > div {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 14px clamp(25px, 4vw, 68px);
+}
+.end-contact a,
+.end-links a {
+  font:
+    400 16px/1.4 Arial,
+    sans-serif;
+}
+.end-contact a {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.end-contact a:last-child {
+  color: #d6b8a4;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.end-contact a:hover,
+.end-links a:hover,
+.end-legal a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.end-legal {
+  border-top: 1px solid var(--edge);
+  padding-top: 24px;
+  margin-top: 36px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #c6afa2;
+  font-size: 13px;
+}
+.end-legal div {
+  display: flex;
+  gap: 22px;
+}
+@media (max-width: 1024px) {
+  .platforms:not(.compact) a {
+    padding: 12px 17px;
+    font-size: 13px;
+  }
+  .end-grid {
+    gap: 4%;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  #signup:before {
+    background-size: cover, cover, cover;
+  }
+}
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) {
+  #signup.fanclub {
+    text-align: center;
+    padding: 84px 6% 110px;
+  }
+  #signup:before {
+    background:
+      linear-gradient(
+        0deg,
+        #260503 7%,
+        #370605f7 37%,
+        #2c07074d 71%,
+        #11050466
+      ),
+      url(/images/session/jacket.webp) 50% 10%/cover no-repeat;
+  }
+  .connect-copy {
+    margin: auto auto 0;
+  }
+  #signup h2 {
+    font-size: clamp(46px, 13.3vw, 74px);
+  }
+  #signup p {
+    max-width: 32ch;
+    margin: 14px auto 20px;
+  }
+  .platforms {
+    justify-content: center;
+    gap: 7px;
+  }
+  .platforms:not(.compact) a {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 8px;
+    width: 29%;
+    padding: 14px 0;
+    border-radius: 16px;
+  }
+  .platforms:not(.compact) .brand-mark {
+    width: 25px;
+    height: 25px;
+  }
+  footer.site-end {
+    padding: 46px 6% 55px;
+  }
+  .end-grid {
+    grid-template-columns: 0.9fr 1.15fr;
+    gap: 28px 14px;
+  }
+  .end-identity {
+    grid-column: 1/-1;
+    text-align: center;
+  }
+  .platforms.compact {
+    margin-top: 10px;
+  }
+  .end-links > div {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .end-links a,
+  .end-contact a {
+    font-size: 14px;
+  }
+  .end-contact a:last-child {
+    font-size: 12px;
+  }
+  .site-end h2 {
+    margin: 0 0 14px;
+    letter-spacing: 0.12em;
+    font-size: 10px;
+  }
+  .end-legal {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    font-size: 11px;
+    margin-top: 24px;
+    padding-top: 16px;
+  }
+  .end-legal span:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .end-legal div {
+    justify-content: flex-end;
+    gap: 12px;
+  }
+  .panel-mode body:has(#main > .marquee) footer.site-end {
+    padding-block: 78px 90px;
+  }
+  .panel-mode body:has(.player) footer.site-end,
+  .panel-mode body:has(.player) #signup {
+    padding-bottom: 145px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .panel-mode #signup {
+    padding: 80px 6% 64px;
+  }
+  .panel-mode #signup h2 {
+    font-size: 50px;
+  }
+  .panel-mode #signup:before {
+    background-size: cover, cover;
+  }
+  .panel-mode #signup .platforms a {
+    width: auto;
+    flex-direction: row;
+    padding: 10px 15px;
+  }
+}

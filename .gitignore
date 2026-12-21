@@ -5,3 +5,6 @@ node_modules/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+/public/films/mic.mp4
+/public/films/lounge.mp4
+/public/films/night-shift.mp4

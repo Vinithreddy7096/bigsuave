@@ -1,0 +1,1 @@
+﻿export default function sitemap(){return ['','music','music/rotation','videos','videos/rotation','shows','about','gallery','epk','contact','privacy','terms'].map(path=>({url:`https://big-suave.vercel.app/${path}`}))}
