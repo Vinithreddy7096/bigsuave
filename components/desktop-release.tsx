@@ -2,6 +2,7 @@ import { Brand } from './platforms';
 import { ArrowUpRight, Film } from 'lucide-react';
 import { PlayButton } from '@/components/artist';
 import Link from '@/components/link';
+import { Photo } from '@/components/photo';
 import { artist, release, formatTime } from '@/lib/content';
 
 export function DesktopRelease() {
@@ -20,7 +21,7 @@ export function DesktopRelease() {
           <div className="vinyl" aria-hidden="true">
             <i />
           </div>
-          <img src="/images/session/scarlet.webp" alt="Big Suave in red" />
+          <Photo name="scarlet" loading="lazy" sizes="29vw" alt="Big Suave in red" />
         </Link>
         <div className="single-copy">
           <p className="single-kicker">Featured single</p>

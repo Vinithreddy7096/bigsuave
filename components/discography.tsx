@@ -1,32 +1,7 @@
 import { ArrowUpRight, Search } from 'lucide-react';
-import { artist, release, formatTime } from '@/lib/content';
+import { artist, release, songs, formatTime } from '@/lib/content';
 import { Brand } from './platforms';
 import Link from './link';
-
-const songs = [
-  {
-    title: 'I LIKE',
-    slug: 'i-like',
-    duration: 116,
-    spotify: 'https://open.spotify.com/track/34H0eg3Auda9gBbOdbyeJJ',
-    youtubeMusic: 'https://music.youtube.com/watch?v=D9pk99IipDM',
-  },
-  {
-    title: 'CUNT',
-    slug: 'cunt',
-    duration: 144,
-    spotify: 'https://open.spotify.com/track/0dU7l9sq6iXeSvx0BVBGwX',
-    youtubeMusic: 'https://music.youtube.com/watch?v=pgfvcXCa9sQ',
-  },
-  {
-    title: "That's Right",
-    slug: 'thats-right',
-    duration: 67,
-    spotify: 'https://open.spotify.com/track/0jUTZbxsoZLAq3DPMFh5kc',
-    youtubeMusic: null,
-  },
-  release,
-];
 
 function Services({
   item,
