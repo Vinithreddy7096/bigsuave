@@ -290,6 +290,12 @@ export default async function Page({
                 email in your own email application. This website does not store
                 your inquiry.
               </p>
+              <h2>Analytics</h2>
+              <p>
+                This website uses Vercel Web Analytics to understand which pages
+                are visited, how visitors find the site, and their general
+                location, browser and device type. It does not use cookies.
+              </p>
               <h2>Audio, videos and external services</h2>
               <p>
                 Audio plays directly from this site. YouTube content loads after
