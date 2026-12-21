@@ -2,6 +2,7 @@
 import { Brand, Platforms } from './platforms';
 import { usePathname } from 'next/navigation';
 import Link from '@/components/link';
+import { Photo } from '@/components/photo';
 import { useEffect, useRef, useState } from 'react';
 import {
   Play,
@@ -204,7 +205,7 @@ export function Player() {
         </button>
       ) : (
         <aside className="player" aria-label="Music player">
-          <img src={release.image} alt="Big Suave" />
+          <img src="/images/session/scarlet-640.webp" alt="Big Suave" />
           <div className="track-name">
             <strong>ROTATION</strong>
             <span>BIG SUAVE</span>
@@ -323,7 +324,16 @@ export function Gallery({ preview = false }: { preview?: boolean }) {
               track('gallery_open');
             }}
           >
-            <img src={im.src} alt={im.alt} loading="lazy" />
+            <Photo
+              name={im.src.slice('/images/session/'.length, -'.webp'.length)}
+              alt={im.alt}
+              loading="lazy"
+              sizes={
+                im.src.includes('lounge')
+                  ? '(max-width: 760px) 90vw, 56vw'
+                  : '(max-width: 760px) 48vw, 30vw'
+              }
+            />
             <span>
               {im.caption}
               <ArrowUpRight size={18} />

@@ -5,6 +5,9 @@ import { PageShell } from '@/components/page-shell';
 import Link from '@/components/link';
 import { notFound } from 'next/navigation';
 import { artist, release } from '@/lib/content';
+import { openGraph, pageSchema } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+import { Photo } from '@/components/photo';
 import {
   PlayButton,
   StreamingLinks,
@@ -14,22 +17,90 @@ import {
 } from '@/components/artist';
 const pages: Record<
   string,
-  { title: string; eyebrow: string; description?: string }
+  { title: string; metaTitle?: string; eyebrow: string; description: string }
 > = {
-  music: { title: 'Music', eyebrow: 'Big Suave · Discography' },
-  'music/rotation': { title: 'Rotation', eyebrow: 'Big Suave · Single' },
-  videos: { title: 'Videos', eyebrow: 'Big Suave · Visuals' },
+  music: {
+    title: 'Music',
+    eyebrow: 'Big Suave · Discography',
+    description:
+      'Listen to every Big Suave single, including Rotation, I LIKE and That’s Right, and find each song on Spotify and YouTube Music.',
+  },
+  'music/rotation': {
+    title: 'Rotation',
+    eyebrow: 'Big Suave · Single',
+    description:
+      'Listen to Rotation, the single by Miami recording artist Big Suave. Play it here or stream it on Spotify and YouTube Music.',
+  },
+  videos: {
+    title: 'Videos',
+    eyebrow: 'Big Suave · Visuals',
+    description:
+      'Watch Big Suave’s short films and the official music video for Rotation.',
+  },
   'videos/rotation': {
     title: 'Rotation',
+    metaTitle: 'Rotation (Official Video)',
     eyebrow: 'Big Suave · Official video',
+    description:
+      'Watch the official music video for Rotation by Miami recording artist Big Suave.',
   },
-  shows: { title: 'Shows', eyebrow: 'Big Suave · Live' },
-  about: { title: 'About', eyebrow: 'Big Suave · The artist' },
-  gallery: { title: 'Gallery', eyebrow: 'Big Suave · Photography' },
-  epk: { title: 'Press kit', eyebrow: 'Big Suave · Media' },
-  contact: { title: 'Contact', eyebrow: 'Big Suave · Booking & press' },
-  privacy: { title: 'Privacy', eyebrow: 'Big Suave · Website' },
-  terms: { title: 'Terms', eyebrow: 'Big Suave · Website' },
+  shows: {
+    title: 'Shows',
+    eyebrow: 'Big Suave · Live',
+    description:
+      'Check for upcoming Big Suave shows and tour dates, or contact the team to book a live performance.',
+  },
+  about: {
+    title: 'About',
+    eyebrow: 'Big Suave · The artist',
+    description:
+      'Meet Big Suave, a Miami-based recording artist bringing raw energy and authentic street narratives to every track.',
+  },
+  gallery: {
+    title: 'Gallery',
+    eyebrow: 'Big Suave · Photography',
+    description:
+      'Photos of Miami recording artist Big Suave: portraits, street style and moments behind the microphone.',
+  },
+  epk: {
+    title: 'Press kit',
+    eyebrow: 'Big Suave · Media',
+    description:
+      'Big Suave’s press kit: download the artist bio and press photo, watch the featured video and find booking and press contacts.',
+  },
+  contact: {
+    title: 'Contact',
+    eyebrow: 'Big Suave · Booking & press',
+    description:
+      'Contact Big Suave’s team about booking, press, management or collaborations.',
+  },
+  privacy: {
+    title: 'Privacy',
+    eyebrow: 'Big Suave · Website',
+    description:
+      'How the official Big Suave website handles contact inquiries, audio, videos and external services.',
+  },
+  terms: {
+    title: 'Terms',
+    eyebrow: 'Big Suave · Website',
+    description:
+      'Terms for using the official Big Suave website, including music, photos, downloads and external links.',
+  },
+};
+const cover = {
+  url: '/images/releases/rotation.jpg',
+  width: 640,
+  height: 640,
+  alt: 'Rotation single cover',
+};
+const shareImages: Record<string, typeof cover> = {
+  'music/rotation': cover,
+  'videos/rotation': {
+    url: '/images/night.webp',
+    width: 1280,
+    height: 720,
+    alt: 'Rotation official music video',
+  },
 };
 export function generateStaticParams() {
   return Object.keys(pages).map((s) => ({ slug: s.split('/') }));
@@ -41,12 +112,19 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const key = slug.join('/');
+  const page = pages[key];
+  if (!page) return { title: 'Page not found' };
+  const title = page.metaTitle ?? page.title;
   return {
-    title: pages[key]?.title.replace('.', '') ?? 'Not found',
+    title,
+    description: page.description,
     alternates: { canonical: '/' + key },
-    description:
-      pages[key]?.description ??
-      `${pages[key]?.title} Explore the official Big Suave website.`,
+    openGraph: openGraph(
+      '/' + key,
+      `${title} | Big Suave`,
+      page.description,
+      shareImages[key],
+    ),
   };
 }
 export default async function Page({
@@ -59,12 +137,14 @@ export default async function Page({
   const page = pages[key];
   if (!page) notFound();
   return (
-    <PageShell {...page}>
+    <PageShell title={page.title} eyebrow={page.eyebrow}>
+      {pageSchema[key] && <JsonLd data={pageSchema[key]} />}
       {key === 'music' ? <Discography /> : key === 'music/rotation' ? (
         <section className="section release-section">
           <div className="release-art">
-            <img
-              src="/images/session/scarlet.webp"
+            <Photo
+              name="scarlet"
+              sizes="(max-width: 700px) 100vw, 45vw"
               alt="Big Suave promotional photograph"
             />
           </div>
@@ -93,8 +173,9 @@ export default async function Page({
       ) : key === 'about' ? (
         <section className="section story">
           <div className="story-image">
-            <img
-              src="/images/session/window.webp"
+            <Photo
+              name="window"
+              sizes="(max-width: 700px) 100vw, 45vw"
               alt="Big Suave in sunglasses, seated by a window"
             />
           </div>
@@ -109,8 +190,9 @@ export default async function Page({
         </section>
       ) : key === 'shows' ? (
         <section className="page-content tour">
-          <img
-            src="/images/session/microphone.webp"
+          <Photo
+            name="microphone"
+            sizes="(max-width: 700px) 100vw, 45vw"
             alt="Big Suave by a broadcast microphone"
           />
           <div>
@@ -154,14 +236,15 @@ export default async function Page({
       ) : key === 'epk' ? (
         <section className="page-content">
           <div className="story">
-            <img
+            <Photo
               style={{
                 width: '100%',
                 maxHeight: 550,
                 objectFit: 'cover',
                 objectPosition: 'center 30%',
               }}
-              src="/images/session/coral.webp"
+              name="coral"
+              sizes="(max-width: 700px) 100vw, 45vw"
               alt="Big Suave official portrait"
             />
             <div>

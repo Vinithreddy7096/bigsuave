@@ -17,9 +17,34 @@ export const release = {
   audio:
     'https://music.wixstatic.com/mp3/c57f79_42effa5bf73c4be8946b6efd7708422f-320.mp3',
   videoId: 'uH01xEh91bk',
+  videoUploadDate: '2026-05-21T16:41:33-07:00',
   duration: 111,
   image: '/images/session/scarlet.webp',
 };
+export const songs = [
+  {
+    title: 'I LIKE',
+    slug: 'i-like',
+    duration: 116,
+    spotify: 'https://open.spotify.com/track/34H0eg3Auda9gBbOdbyeJJ',
+    youtubeMusic: 'https://music.youtube.com/watch?v=D9pk99IipDM',
+  },
+  {
+    title: 'CUNT',
+    slug: 'cunt',
+    duration: 144,
+    spotify: 'https://open.spotify.com/track/0dU7l9sq6iXeSvx0BVBGwX',
+    youtubeMusic: 'https://music.youtube.com/watch?v=pgfvcXCa9sQ',
+  },
+  {
+    title: "That's Right",
+    slug: 'thats-right',
+    duration: 67,
+    spotify: 'https://open.spotify.com/track/0jUTZbxsoZLAq3DPMFh5kc',
+    youtubeMusic: null,
+  },
+  release,
+];
 export const gallery = [
   {
     src: '/images/session/jacket.webp',

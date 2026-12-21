@@ -6,12 +6,19 @@ import Link from '@/components/link';
 import { Backdrop } from '@/components/backdrop';
 import { ArrowUpRight } from 'lucide-react';
 import { Platforms } from '@/components/platforms';
+import { Photo } from '@/components/photo';
+import { homeTitle, homeDescription, openGraph } from '@/lib/seo';
+
+export const metadata = {
+  alternates: { canonical: '/' },
+  openGraph: openGraph('/', homeTitle, homeDescription),
+};
 
 const features = [
-  ['Music', 'Rotation', 'All music', '/music', 'session/scarlet'],
-  ['Short films', 'Videos', 'Watch now', '/videos', 'session/neon'],
-  ['Live', 'Shows', 'Tour updates', '/shows', 'session/microphone'],
-  ['Photography', 'Gallery', 'View gallery', '/gallery', 'session/street'],
+  ['Music', 'Rotation', 'All music', '/music', 'scarlet'],
+  ['Short films', 'Videos', 'Watch now', '/videos', 'neon'],
+  ['Live', 'Shows', 'Tour updates', '/shows', 'microphone'],
+  ['Photography', 'Gallery', 'View gallery', '/gallery', 'street'],
 ];
 
 export default function Home() {
@@ -40,7 +47,12 @@ export default function Home() {
             href={url}
             key={url}
           >
-            <img loading="eager" src={'/images/' + photo + '.webp'} alt="" />
+            <Photo
+              name={photo}
+              loading="lazy"
+              sizes="(max-width: 700px) max(100vw, 67vh), (pointer: coarse) and (max-width: 1024px) max(100vw, 67vh), 31vw"
+              alt=""
+            />
             <div>
               <span>{label}</span>
               <h2>{name}</h2>
