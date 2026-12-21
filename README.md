@@ -3,7 +3,7 @@ Official artist website. Next.js, React, and TypeScript.
 
 Use Node.js 22 or 24. Install with `npm ci` and run locally with `npm run dev`. To check production, run `npm run build` and then `npm start`.
 
-The public directory includes the website media. The separate 15-second vertical promo is in `extras/Big-Suave-Mobile-Promo.mp4`. The mobile homepage continues to use its original background video.
+The public directory includes the website media. The separate 15-second vertical promo is in `extras/Big-Suave-Mobile-Promo.mp4`. The portrait hero and promo retain the complete desktop picture across the screen, with softened edges above and below.
 
 Based on the Sites revision 5752c06cde68b6fecd9625785e157b62d0b90a5c and its Vercel port. The build uses local media and requires no external media download.
 
