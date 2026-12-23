@@ -54,7 +54,7 @@ const pages: Record<
     title: 'About',
     eyebrow: 'Big Suave · The artist',
     description:
-      'Meet Big Suave, a Miami-based recording artist bringing raw energy and authentic street narratives to every track.',
+      'Meet Big Suave, a recording artist from West Philadelphia now based in Miami, known for raw energy and authentic street stories.',
   },
   gallery: {
     title: 'Gallery',
@@ -180,9 +180,13 @@ export default async function Page({
             />
           </div>
           <div>
-            <p className="eyebrow">Miami, Florida</p>
+            <p className="eyebrow">West Philadelphia · Miami</p>
             <h2>Big Suave</h2>
-            <p className="story-copy">{artist.bio}</p>
+            {artist.story.map((p) => (
+              <p className="story-copy" key={p}>
+                {p}
+              </p>
+            ))}
             <Link className="button" href="/epk">
               Explore the press kit
             </Link>
@@ -250,7 +254,10 @@ export default async function Page({
             <div>
               <h2>Big Suave</h2>
               <p className="story-copy">{artist.bio}</p>
-              <p>Miami, Florida · An iNvasion Nation artist</p>
+              <p>
+                From West Philadelphia · Based in Miami · An iNvasion Nation
+                artist
+              </p>
               <div className="download-row">
                 <a className="button" href="/big-suave-bio.txt" download>
                   DOWNLOAD BIO <Download size={15} />
