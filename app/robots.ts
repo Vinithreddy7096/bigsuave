@@ -1,1 +1,2 @@
-﻿export default function robots(){return {rules:{userAgent:'*',allow:'/'},sitemap:'https://big-suave.vercel.app/sitemap.xml'}}
+﻿import {siteUrl} from '@/lib/seo';
+export default function robots(){return {rules:{userAgent:'*',allow:'/'},sitemap:siteUrl+'/sitemap.xml'}}

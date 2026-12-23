@@ -1,9 +1,9 @@
 import { artist, release, songs } from './content';
 
-export const siteUrl = 'https://big-suave.vercel.app';
+export const siteUrl = 'https://bigsuave.com';
 export const homeTitle = 'Big Suave | Official Website';
 export const homeDescription =
-  'Official website of Miami recording artist Big Suave. Listen to music, watch videos, discover shows, and connect with Big Suave.';
+  'Official website of Big Suave, a recording artist from West Philadelphia now based in Miami. Listen to his music, watch videos and find show dates.';
 
 const artistId = siteUrl + '/#artist';
 
